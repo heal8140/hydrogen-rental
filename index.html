@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="水素サロン heal のレプトンジェネレーター レンタルサービス。機器のご案内、参考料金、ご利用の流れ、お問い合わせ。">
+  <meta name="description" content="水素サロン heal の水素機器レンタル。レプトンジェネレーター、ハイドレックのご案内。">
   <meta name="theme-color" content="#eff3ed">
   <title>水素機器レンタルサービス | 水素サロン heal</title>
   <style>
@@ -193,6 +193,20 @@
       html { scroll-behavior: auto; }
       *,*::before,*::after { transition: none !important; }
     }
+    /* ===== 2種類の機器カード ===== */
+    .equipment-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; }
+    .equipment-card { background: white; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .equipment-photo { border-radius: 0; min-height: 245px; aspect-ratio: 16/9; box-shadow: none; }
+    .equipment-content { padding: 26px; display: flex; flex-direction: column; flex: 1; }
+    .equipment-content h3 { font-size: 23px; margin-bottom: 8px; }
+    .equipment-content p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .equipment-fee { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 15px 14px; min-height: 95px; margin: 0 0 18px; }
+    .equipment-fee span { display: block; color: var(--muted); font-size: 12px; }
+    .equipment-fee strong { font-size: 32px; font-family: Georgia,serif; color: var(--green); font-weight: 400; line-height: 1.4; }
+    .equipment-fee .pending-fee { font-family: inherit; font-size: 22px; font-weight: 600; }
+    .equipment-content .btn { margin-top: auto; width: 100%; }
+    .equipment-note { margin: 18px 0 0; }
+    @media(max-width:760px) { .equipment-grid { grid-template-columns: 1fr; gap: 18px; } .equipment-content { padding: 20px; } .equipment-photo { min-height: 190px; } }
   </style>
 </head>
 <body>
@@ -207,7 +221,6 @@
       <nav class="nav" id="navigation" aria-label="メインメニュー">
         <a href="#about">サービスについて</a>
         <a href="#machine">レンタル機器</a>
-        <a href="#price">料金</a>
         <a href="#flow">ご利用の流れ</a>
         <a href="#faq">よくある質問</a>
         <a class="btn" href="#contact">お問い合わせ</a>
@@ -222,10 +235,10 @@
         <div>
           <p class="eyebrow">HYDROGEN RENTAL SERVICE</p>
           <h1>水素吸入を、<br>ご自宅でも。</h1>
-          <p class="hero-copy">水素サロン heal の水素機器レンタルサービス。<br>毎日の暮らしのなかで、ご自身のペースに合わせて<br class="desktop-break">水素吸入を取り入れてみませんか。</p>
+          <p class="hero-copy">水素サロン heal の水素機器レンタルサービス。<br>レプトンジェネレーター・ハイドレックの2種類から<br class="desktop-break">ご希望の機器についてご相談いただけます。</p>
           <div class="hero-actions">
             <a class="btn" href="#contact">レンタルのご相談 <span class="arrow" aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#price">料金を見る</a>
+            <a class="btn btn-secondary" href="#machine">レンタル機器を見る</a>
           </div>
           <p class="hero-note">ご利用条件・設置費用は個別にご案内いたします。</p>
         </div>
@@ -249,11 +262,11 @@
             <p class="eyebrow">About the service</p>
             <h2>暮らしに合わせた水素ケア</h2>
           </div>
-          <p class="lead">サロンでの水素吸入に加え、ご自宅での利用をご希望の方へ。水素・酸素混合ガスを発生させるレプトンジェネレーターのレンタルをご案内します。購入ではなくレンタルという方法で、ご自身の生活スタイルに合わせてご利用いただけます。</p>
+          <p class="lead">サロンでの水素吸入に加え、ご自宅での利用をご希望の方へ。healではレプトンジェネレーターとハイドレックの2種類のレンタル機器をご案内しています。購入ではなくレンタルという方法で、ご自身の生活スタイルに合わせた利用をご相談いただけます。</p>
         </div>
         <div class="features">
           <article class="feature"><p class="tag">HOME USE</p><h3>ご自宅で利用</h3><p>サロンへ通う時間の確保が難しい方も、ご自宅での利用についてご相談いただけます。</p></article>
-          <article class="feature"><p class="tag">RENTAL</p><h3>月額レンタル</h3><p>機器を購入するのではなく、一定期間のレンタルとしてご利用いただくサービスです。</p></article>
+          <article class="feature"><p class="tag">RENTAL</p><h3>月額レンタル</h3><p>ご希望の機器に応じたレンタル料金・ご契約条件についてご案内します。</p></article>
           <article class="feature"><p class="tag">CONSULTATION</p><h3>設置・使い方のご案内</h3><p>設置場所や電源などを事前に確認し、レンタル条件やご利用方法をご案内します。</p></article>
         </div>
       </div>
@@ -263,61 +276,39 @@
     <section class="section section-tint" id="machine">
       <div class="wrap">
         <div class="section-heading">
-          <div><p class="eyebrow">Equipment</p><h2>レンタル機器について</h2></div>
-          <p class="lead">ご自宅での健康管理を目的とした、水素・酸素混合ガス発生機器です。</p>
+          <div><p class="eyebrow">Equipment</p><h2>2種類のレンタル機器</h2></div>
+          <p class="lead">ご希望の機器を選び、専用ページで詳しいご案内をご確認ください。</p>
         </div>
-        <div class="machine-layout">
-          <div class="photo machine-photo">
-            <div class="photo-fallback" id="machine-fallback"><div class="photo-fallback-inner"><span>Lepton Generator</span><p>機器写真掲載予定</p></div></div>
-            <img id="machine-image" alt="レプトンジェネレーターの機器写真" hidden>
-          </div>
-          <div class="spec-card">
-            <h3>レプトンジェネレーター</h3>
-            <p>機器の詳細や、ご希望の設置環境で利用可能かどうかについては、お問い合わせ時に確認いたします。</p>
-            <dl class="spec-list">
-              <div><dt>メーカー</dt><dd>株式会社オーセンテック</dd></div>
-              <div><dt>機器名</dt><dd>レプトンジェネレーター</dd></div>
-              <div><dt>発生ガス</dt><dd>水素・酸素混合ガス</dd></div>
-              <div><dt>設置条件</dt><dd>電源・換気・設置場所の事前確認</dd></div>
-              <div><dt>機器仕様</dt><dd>お問い合わせ時にご案内</dd></div>
-            </dl>
-            <p class="small">※ 貸出機器の正式な型式・仕様・付属品は個別にご確認ください。治療を目的としたサービスではありません。</p>
-          </div>
+        <div class="equipment-grid">
+          <article class="equipment-card">
+            <div class="equipment-photo photo">
+              <div class="photo-fallback" id="machine-fallback"><div class="photo-fallback-inner"><span>Lepton Generator</span><p>機器写真掲載予定</p></div></div>
+              <img id="machine-image" alt="レプトンジェネレーターの機器写真" hidden>
+            </div>
+            <div class="equipment-content">
+              <h3>レプトンジェネレーター</h3>
+              <p>水素・酸素混合ガス発生機器。</p>
+              <div class="equipment-fee"><span>参考月額レンタル料金</span><div><strong>77,000</strong> 円（税込）／月</div></div>
+              <a class="btn" href="lepton.html">機器・料金の詳細を見る <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="equipment-card">
+            <div class="equipment-photo photo">
+              <div class="photo-fallback" id="hydrec-fallback"><div class="photo-fallback-inner"><span>ハイドレック</span><p>機器写真掲載予定</p></div></div>
+              <img id="hydrec-image" alt="ハイドレックの機器写真" hidden>
+            </div>
+            <div class="equipment-content">
+              <h3>ハイドレック</h3>
+              <p>機器の詳細情報は準備中です。</p>
+              <div class="equipment-fee"><span>レンタル料金・条件</span><div><strong class="pending-fee">お問い合わせ</strong></div></div>
+              <a class="btn" href="hydrec.html">機器・料金の詳細を見る <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
+        <p class="small equipment-note">※ 機種ごとに料金・契約条件・設置条件が異なる場合があります。</p>
       </div>
     </section>
 
-    <!-- ===== 料金・契約条件（参考条件：正式確認後に更新） ===== -->
-    <section class="section" id="price">
-      <div class="wrap">
-        <div class="section-heading">
-          <div><p class="eyebrow">Rental fee</p><h2>レンタル料金</h2></div>
-          <p class="lead">以下は参考料金・契約例です。実際の費用や条件は、お見積もり・ご契約時にご案内します。</p>
-        </div>
-        <div class="price-layout">
-          <div class="price-main">
-            <div class="label">月額レンタル料金（参考）</div>
-            <div class="price-number"><strong>77,000</strong><span>円（税込）／月</span></div>
-            <dl class="price-items">
-              <div><dt>初回契約期間</dt><dd>6か月</dd></div>
-              <div><dt>配送・設置費用等</dt><dd>約66,000円（税込）</dd></div>
-              <div><dt>お支払い</dt><dd>銀行振込（一括または月払い）</dd></div>
-              <div><dt>契約更新</dt><dd>3か月ごと（条件あり）</dd></div>
-            </dl>
-          </div>
-          <div class="cost-card">
-            <h3>初回6か月の費用例</h3>
-            <dl class="cost-lines">
-              <div><dt>レンタル料（77,000円 × 6）</dt><dd>462,000円</dd></div>
-              <div><dt>配送・設置費用等</dt><dd>約66,000円</dd></div>
-            </dl>
-            <div class="total"><span>合計（税込）</span><strong>約528,000円</strong></div>
-            <p class="small">※ 返却費用・振込手数料・追加作業費等は含まれません。設置条件などによって実際の金額が異なる場合があります。</p>
-          </div>
-        </div>
-        <p class="notice">メンテナンス費用・更新・返却・中途解約等の条件は、必ずご契約前にご確認ください。参考条件は変更される場合があります。</p>
-      </div>
-    </section>
 
     <!-- ===== ご利用の流れ ===== -->
     <section class="section section-tint" id="flow">
@@ -341,10 +332,10 @@
       <div class="wrap">
         <div class="section-heading"><div><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div></div>
         <div class="faq">
-          <details><summary>どのような機器をレンタルできますか？</summary><p>レプトンジェネレーターをご案内しています。貸出機器の型式や詳しい仕様、付属品はお問い合わせ時にご確認ください。</p></details>
-          <details><summary>レンタル期間は何か月からですか？</summary><p>参考条件では初回契約期間は6か月です。終了・更新の手続きや中途解約については個別の契約内容をご確認ください。</p></details>
+          <details><summary>どのような機器をレンタルできますか？</summary><p>レプトンジェネレーターとハイドレックの2種類です。詳しい内容は<a href="#machine">機器一覧</a>から専用ページをご確認ください。</p></details>
+          <details><summary>レンタル期間は何か月からですか？</summary><p>機器によって契約条件が異なる場合があります。各機器の詳細ページまたはお問い合わせ時にご確認ください。</p></details>
           <details><summary>自宅の2階に設置できますか？</summary><p>設置階数や搬入経路を事前に確認します。作業員の追加などにより別途費用が発生する場合があります。</p></details>
-          <details><summary>支払い方法を教えてください。</summary><p>参考条件では銀行振込で、契約期間分の一括払いまたは月払いです。詳細はご契約時にご案内します。</p></details>
+          <details><summary>支払い方法を教えてください。</summary><p>お支払い方法は機器ごとのご契約時にご案内します。</p></details>
           <details><summary>メンテナンスや故障時はどうすればいいですか？</summary><p>機器の不具合がある場合は、使用を中止し、貸主へご連絡のうえ指示に従ってください。点検や修理費用の取り扱いは契約内容をご確認ください。</p></details>
           <details><summary>申込みの前に相談できますか？</summary><p>はい。設置環境やご希望の利用方法、見積もり等についてお気軽にお問い合わせください。</p></details>
         </div>
@@ -365,6 +356,7 @@
           <label for="message-template">お問い合わせ用メッセージ</label>
           <textarea id="message-template" rows="7">水素機器のレンタルについて相談を希望します。
 
+ご希望の機器（レプトンジェネレーター／ハイドレック／未定）：
 お名前：
 お住まいの地域：
 設置希望場所（階数など）：
@@ -398,7 +390,8 @@
     ========================================================= */
     const SITE_CONFIG = {
       heroImage: "",
-      machineImage: "",
+      machineImage: "", // レプトンジェネレーターの写真
+      hydrecImage: "", // ハイドレックの写真
       lineUrl: ""
     };
 
@@ -421,6 +414,7 @@
     }
     loadPhoto(SITE_CONFIG.heroImage, "hero-image", "hero-fallback");
     loadPhoto(SITE_CONFIG.machineImage, "machine-image", "machine-fallback");
+    loadPhoto(SITE_CONFIG.hydrecImage, "hydrec-image", "hydrec-fallback");
 
     if (SITE_CONFIG.lineUrl) {
       try {

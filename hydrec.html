@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ハイドレックのレンタルサービス専用ページ。機器仕様・料金は準備中です。">
+  <meta name="theme-color" content="#eff3ed">
+  <title>ハイドレック レンタル | 水素サロン heal</title>
+  <style>
+    /* ===== 基本設定（色・サイズはここで変更） ===== */
+    :root {
+      --ink: #253b35;
+      --muted: #5d6c64;
+      --green: #31594c;
+      --green-dark: #204338;
+      --pale: #eaf0e9;
+      --paper: #f9faf6;
+      --white: #fff;
+      --line: #d9e1d7;
+      --accent: #aa8255;
+      --width: 1120px;
+      --radius: 18px;
+      --shadow: 0 12px 36px rgba(30,57,44,.07);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { margin: 0; background: var(--white); color: var(--ink); font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif; line-height: 1.85; font-size: 15px; -webkit-font-smoothing: antialiased; }
+    h1,h2,h3,p { margin-top: 0; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible { outline: 3px solid #9c7448; outline-offset: 4px; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+    .wrap { width: min(var(--width), calc(100% - 64px)); margin-inline: auto; }
+    .skip { position: fixed; top: -100px; left: 16px; z-index: 200; background: white; padding: 10px 16px; }
+    .skip:focus { top: 12px; }
+    .section { padding: 88px 0; }
+    .section-tint { background: var(--paper); }
+    .eyebrow { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .21em; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-family: "Yu Mincho", "Hiragino Mincho ProN", "Times New Roman", serif; font-size: clamp(28px, 3.1vw, 39px); letter-spacing: .045em; font-weight: 600; line-height: 1.45; margin-bottom: 18px; }
+    h3 { font-size: 18px; font-weight: 700; line-height: 1.5; margin-bottom: 9px; }
+    .lead { color: var(--muted); max-width: 710px; margin-bottom: 35px; }
+    .small { font-size: 13px; color: var(--muted); line-height: 1.8; }
+    .btn { border: 1px solid var(--green); background: var(--green); color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 20px; padding: 13px 24px; min-height: 49px; border-radius: 7px; font-weight: 700; text-decoration: none; transition: background .2s, color .2s; }
+    .btn:hover { background: var(--green-dark); }
+    .btn-secondary { background: transparent; color: var(--green); }
+    .btn-secondary:hover { background: var(--pale); color: var(--green-dark); }
+    .arrow { font-family: sans-serif; font-weight: 400; font-size: 19px; line-height: 1; }
+    .section-heading { display: flex; justify-content: space-between; gap: 25px; align-items: flex-end; margin-bottom: 36px; }
+    .section-heading h2 { margin-bottom: 0; }
+    .section-heading .lead { max-width: 480px; margin-bottom: 0; }
+    /* ===== ヘッダー ===== */
+    .header { position: sticky; top: 0; z-index: 30; background: #fffffffa; border-bottom: 1px solid var(--line); }
+    .header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: flex; flex-direction: column; text-decoration: none; flex-shrink: 0; line-height: 1.05; }
+    .brand-name { color: var(--green); font-family: Georgia, serif; font-size: 37px; letter-spacing: .05em; font-style: italic; font-weight: 400; }
+    .brand-caption { font-size: 10px; letter-spacing: .12em; margin-top: 5px; color: var(--muted); }
+    .nav { display: flex; align-items: center; gap: 24px; }
+    .nav a:not(.btn) { text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap; }
+    .nav a:not(.btn):hover { color: var(--accent); }
+    .nav .btn { min-height: 40px; padding: 8px 17px; font-size: 13px; }
+    .menu { display: none; background: transparent; border: 1px solid var(--line); border-radius: 6px; width: 44px; height: 42px; color: var(--green); font-size: 23px; }
+    /* ===== ファーストビュー ===== */
+    .hero { background: var(--pale); padding: 65px 0 56px; overflow: hidden; }
+    .hero-layout { display: grid; grid-template-columns: 1.01fr 1fr; align-items: center; gap: 58px; }
+    .hero h1 { font-family: "Yu Mincho","Hiragino Mincho ProN","Times New Roman",serif; font-weight: 600; letter-spacing: .055em; font-size: clamp(35px,4vw,55px); line-height: 1.48; margin: 0 0 20px; }
+    .hero-copy { color: var(--muted); line-height: 2; margin-bottom: 27px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-note { margin-top: 17px; margin-bottom: 0; font-size: 12px; color: var(--muted); }
+    .photo { position: relative; min-height: 385px; aspect-ratio: 5/4; border-radius: var(--radius); overflow: hidden; background: #d9e4d9; box-shadow: var(--shadow); }
+    .photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; }
+    .photo-fallback { display: flex; align-items: center; justify-content: center; text-align: center; position: absolute; inset: 0; padding: 30px; background: radial-gradient(ellipse at 20% 10%,#fffdf3b8,transparent 54%), linear-gradient(145deg,#dce6d9,#a8bdb0); }
+    .photo-fallback-inner { border: 1px solid #ffffffad; width: 100%; height: 100%; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .photo-fallback span { color: var(--green); font-family: Georgia,serif; letter-spacing: .04em; font-size: clamp(23px,3vw,34px); }
+    .photo-fallback p { color: #405a4e; font-size: 12px; margin: 12px 0 0; }
+    .hero-caption { font-size: 11px; color: var(--muted); text-align: right; margin: 7px 0 0; }
+    /* ===== 概要 ===== */
+    .intro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 42px; align-items: start; }
+    .intro-grid .lead { margin-bottom: 0; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; margin-top: 35px; }
+    .feature { border-top: 2px solid #9cb0a2; background: var(--paper); padding: 24px; border-radius: 0 0 12px 12px; }
+    .feature .tag { color: var(--green); font-size: 12px; font-weight: 700; letter-spacing: .09em; margin-bottom: 12px; }
+    .feature p { color: var(--muted); font-size: 14px; margin-bottom: 0; }
+    /* ===== 機器 ===== */
+    .machine-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 44px; align-items: stretch; }
+    .machine-photo { min-height: 330px; aspect-ratio: auto; box-shadow: none; background: #e1e8de; }
+    .spec-card { background: white; border-radius: var(--radius); padding: 30px; border: 1px solid var(--line); }
+    .spec-card h3 { font-size: 23px; }
+    .spec-card p { color: var(--muted); font-size: 14px; }
+    .spec-list { margin: 18px 0 14px; }
+    .spec-list div { display: grid; grid-template-columns: 125px 1fr; padding: 12px 0; border-top: 1px solid var(--line); gap: 12px; }
+    .spec-list dt { color: var(--muted); font-size: 14px; }
+    .spec-list dd { font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+    .spec-card .small { font-size: 12px; margin: 0; }
+    /* ===== 料金 ===== */
+    .price-layout { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
+    .price-main { background: var(--green-dark); color: white; border-radius: var(--radius); padding: 33px; }
+    .price-main .label { font-size: 13px; letter-spacing: .09em; color: #e1e9e1; }
+    .price-number { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px; margin: 4px 0 17px; }
+    .price-number strong { font-family: Georgia,serif; font-size: clamp(49px,6vw,76px); font-weight: 400; line-height: 1.15; letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+    .price-number span { font-size: 15px; }
+    .price-items { margin: 20px 0 0; }
+    .price-items div { display: flex; justify-content: space-between; gap: 20px; padding: 12px 0; border-top: 1px solid #ffffff35; }
+    .price-items dt { color: #d5e1d8; font-size: 14px; }
+    .price-items dd { margin: 0; text-align: right; font-weight: 600; font-size: 14px; }
+    .cost-card { border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius); padding: 30px; }
+    .cost-card h3 { margin-bottom: 19px; }
+    .cost-lines { margin: 0; }
+    .cost-lines div { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .cost-lines dd { margin: 0; font-weight: 600; text-align: right; white-space: nowrap; }
+    .total { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 5px; padding: 18px 0; }
+    .total strong { color: var(--green); font-size: 29px; font-variant-numeric: tabular-nums; }
+    .cost-card .small { margin: 0; font-size: 12px; }
+    .notice { border-left: 3px solid var(--accent); padding: 11px 16px; background: #f9f5ef; margin-top: 22px; color: #65574b; font-size: 13px; }
+    /* ===== ご利用の流れ ===== */
+    .steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 18px; list-style: none; padding: 0; margin: 0; }
+    .step { position: relative; background: white; border: 1px solid var(--line); border-radius: 12px; padding: 23px; }
+    .step:not(:last-child)::after { content: "›"; position: absolute; right: -15px; top: 48%; color: var(--green); font-size: 24px; background: var(--paper); height: 28px; width: 12px; line-height: 24px; text-align: center; }
+    .step-no { display: inline-flex; width: 35px; height: 35px; border: 1px solid #a6b7a7; color: var(--green); align-items: center; justify-content: center; border-radius: 50%; font-family: Georgia,serif; font-size: 17px; margin-bottom: 21px; }
+    .step p { color: var(--muted); font-size: 13px; margin: 0; }
+    .conditions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+    .condition { border-top: 1px solid var(--line); padding: 14px 0 0; }
+    .condition strong { font-size: 14px; }
+    .condition p { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+    /* ===== FAQ ===== */
+    .faq { max-width: 850px; margin-inline: auto; }
+    .faq details { border-bottom: 1px solid var(--line); }
+    .faq details:first-child { border-top: 1px solid var(--line); }
+    .faq summary { padding: 19px 8px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 12px; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::before { content: "Q."; color: var(--green); font-family: Georgia,serif; font-size: 22px; }
+    .faq summary::after { content: "+"; color: var(--green); font-size: 22px; margin-left: auto; font-weight: 400; flex-shrink: 0; }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { padding: 0 34px 18px; color: var(--muted); margin: 0; font-size: 14px; }
+    /* ===== お問い合わせ ===== */
+    .contact { background: var(--pale); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .contact .lead { margin-bottom: 18px; }
+    .contact-box { padding: 25px; border: 1px solid var(--line); border-radius: var(--radius); background: white; }
+    .contact-box label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 9px; }
+    .contact-box textarea { width: 100%; min-height: 163px; resize: vertical; font: inherit; font-size: 13px; line-height: 1.7; padding: 12px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 7px; }
+    .contact-box .btn { width: 100%; margin-top: 14px; }
+    .copy-status { color: var(--green); font-size: 12px; margin: 6px 0 0; min-height: 22px; }
+    .footer { background: var(--green-dark); color: #e0e9e2; padding: 28px 0; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer .brand-name { color: white; font-size: 31px; }
+    .footer .brand-caption { color: #d2ded4; }
+    .footer p { font-size: 12px; margin: 0; }
+    .footer a:not(.brand) { font-size: 12px; }
+    @media(max-width: 980px) {
+      .nav { gap: 16px; }
+      .hero-layout { gap: 30px; }
+      .photo { min-height: 330px; }
+      .steps { grid-template-columns: repeat(2,1fr); }
+      .step:nth-child(2)::after { display: none; }
+      .step:nth-child(3)::after { display: block; }
+    }
+    @media(max-width: 760px) {
+      html { scroll-padding-top: 70px; }
+      .wrap { width: calc(100% - 36px); }
+      .section { padding: 57px 0; }
+      .header-inner { min-height: 64px; }
+      .brand-name { font-size: 30px; }
+      .menu { display: block; }
+      .nav { display: none; position: absolute; left: 0; right: 0; top: 64px; padding: 16px 18px 22px; background: white; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 0; box-shadow: var(--shadow); }
+      .nav.open { display: flex; }
+      .nav a:not(.btn) { padding: 10px 4px; }
+      .nav .btn { margin-top: 8px; }
+      .hero { padding: 44px 0 31px; }
+      .hero-layout,.intro-grid,.machine-layout,.price-layout,.contact-grid { grid-template-columns: 1fr; gap: 24px; }
+      .hero h1 { font-size: clamp(33px,8.2vw,46px); }
+      .hero-actions .btn { flex: 1; min-width: 135px; padding-inline: 13px; gap: 7px; font-size: 13px; }
+      .hero-copy { font-size: 14px; }
+      .photo { aspect-ratio: 5/3; min-height: 220px; }
+      .section-heading { display: block; margin-bottom: 25px; }
+      .section-heading h2 { margin-bottom: 13px; }
+      .features { grid-template-columns: 1fr; margin-top: 22px; gap: 12px; }
+      .feature { padding: 19px; }
+      .machine-photo { aspect-ratio: 5/4; }
+      .spec-card, .price-main, .cost-card, .contact-box { padding: 23px; }
+      .steps { gap: 14px; }
+      .step { padding: 17px; }
+      .step::after { display: none !important; }
+      .conditions { grid-template-columns: 1fr; gap: 12px; }
+      .spec-list div { grid-template-columns: 105px 1fr; }
+    }
+    @media(max-width: 380px) {
+      .steps { grid-template-columns: 1fr; }
+      .hero-actions .btn { flex-basis: 100%; }
+      .price-items div { gap: 10px; }
+    }
+    @media(prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,*::before,*::after { transition: none !important; }
+    }
+    .page-breadcrumb { background: var(--paper); color: var(--muted); font-size: 12px; padding: 12px 0; }
+    .page-breadcrumb a { color: var(--green); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">本文へ移動</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html" aria-label="水素機器レンタル トップ">
+        <span class="brand-name">heal</span>
+        <span class="brand-caption">水素サロン heal</span>
+      </a>
+      <button class="menu" id="menu-button" aria-label="メニューを開く" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav class="nav" id="navigation" aria-label="メインメニュー">
+        <a href="index.html#machine">機器一覧</a>
+        <a href="#machine">レンタル機器</a>
+        <a href="#price">料金</a>
+        <a href="#flow">ご利用の流れ</a>
+        <a href="#faq">よくある質問</a>
+        <a class="btn" href="#contact">お問い合わせ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-breadcrumb"><div class="wrap"><a href="index.html">レンタルサービス</a>　/　ハイドレック</div></div>
+    <!-- ===== メイン写真：画像の設定はページ末尾 SITE_CONFIG ===== -->
+    <section class="hero" id="top">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow">Hydrogen Rental Service</p>
+          <h1>ハイドレック</h1>
+          <p class="hero-copy">ハイドレックのレンタルサービス専用ページです。<br>機器の詳細やレンタル料金などは、<br class="desktop-break">確認ができ次第ご案内いたします。</p>
+          <div class="hero-actions">
+            <a class="btn" href="#contact">レンタルのご相談 <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#machine">機器情報を見る</a>
+          </div>
+          <p class="hero-note">ご利用条件・設置費用は個別にご案内いたします。</p>
+        </div>
+        <div>
+          <div class="photo">
+            <div class="photo-fallback" id="hero-fallback">
+              <div class="photo-fallback-inner"><span>ハイドレック</span><p>機器・ご利用シーンの写真掲載予定</p></div>
+            </div>
+            <img id="hero-image" alt="水素機器の利用イメージ" hidden>
+          </div>
+          <p class="hero-caption">※ 写真は準備中です。</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ===== レンタル機器（正式な型式・仕様確認後に追記） ===== -->
+    <section class="section section-tint" id="machine">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Equipment</p><h2>ハイドレックについて</h2></div>
+          <p class="lead">機器の写真・仕様は準備中です。</p>
+        </div>
+        <div class="machine-layout">
+          <div class="photo machine-photo">
+            <div class="photo-fallback" id="machine-fallback"><div class="photo-fallback-inner"><span>ハイドレック</span><p>機器写真掲載予定</p></div></div>
+            <img id="machine-image" alt="ハイドレックの機器写真" hidden>
+          </div>
+          <div class="spec-card">
+            <h3>ハイドレック</h3>
+            <p>機器の詳しいご案内は、情報が確認でき次第掲載いたします。</p>
+            <dl class="spec-list">
+              <div><dt>機器名</dt><dd>ハイドレック</dd></div>
+              <div><dt>メーカー</dt><dd>準備中</dd></div>
+              <div><dt>機器仕様</dt><dd>準備中</dd></div>
+              <div><dt>サイズ・重量</dt><dd>準備中</dd></div>
+              <div><dt>設置条件</dt><dd>準備中</dd></div>
+            </dl>
+            <p class="small">※ 正式な仕様は確認後に掲載いたします。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 料金・契約条件（参考条件：正式確認後に更新） ===== -->
+    <section class="section" id="price">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">Rental fee</p><h2>レンタル料金</h2></div>
+          <p class="lead">ハイドレックのレンタル料金・契約条件は準備中です。</p>
+        </div>
+        <div class="price-layout">
+          <div class="price-main">
+            <div class="label">月額レンタル料金</div>
+            <p style="font-size:28px;margin:12px 0 18px">お問い合わせください</p>
+            <dl class="price-items">
+              <div><dt>初回契約期間</dt><dd>準備中</dd></div>
+              <div><dt>配送・設置費用等</dt><dd>準備中</dd></div>
+              <div><dt>お支払い</dt><dd>準備中</dd></div>
+              <div><dt>メンテナンス</dt><dd>準備中</dd></div>
+            </dl>
+          </div>
+          <div class="cost-card">
+            <h3>お見積もりのご相談</h3>
+            <p class="lead">ハイドレックのレンタルをご希望の方は、お気軽にお問い合わせください。</p>
+            <a class="btn" href="#contact">レンタルのご相談 <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ご利用の流れ ===== -->
+    <section class="section section-tint" id="flow">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow">How to rent</p><h2>ご利用までの流れ</h2></div>
+          <p class="lead">ハイドレックの詳しいご利用条件は準備中です。</p>
+        </div>
+        <p class="small">レンタルのご相談は下記のお問い合わせから承ります。</p>
+        <a class="btn btn-secondary" href="#contact">お問い合わせへ</a>
+      </div>
+    </section>
+
+    <!-- ===== よくある質問 ===== -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="section-heading"><div><p class="eyebrow">FAQ</p><h2>よくあるご質問</h2></div></div>
+        <div class="faq">
+          <details><summary>ハイドレックのレンタル料金を教えてください。</summary><p>料金・契約条件は準備中です。詳しくはお問い合わせください。</p></details>
+          <details><summary>機器の仕様について知りたいのですが。</summary><p>正式な機器仕様を確認後、こちらのページに掲載いたします。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== お問い合わせ：公式LINE URLはページ末尾で設定 ===== -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>まずはお気軽にご相談ください。</h2>
+          <p class="lead">お客様のご希望や設置環境に合わせて、レンタルに関するご案内をいたします。水素サロン heal の店頭または公式LINEへご相談ください。</p>
+          <a class="btn" id="line-link" href="#contact" target="_blank" rel="noopener noreferrer" hidden>公式LINEで相談する <span class="arrow" aria-hidden="true">→</span></a>
+          <p class="small" id="line-pending">公式LINEのリンクは準備中です。以下のお問い合わせ文をコピーしてご利用ください。</p>
+        </div>
+        <div class="contact-box">
+          <label for="message-template">お問い合わせ用メッセージ</label>
+          <textarea id="message-template" rows="7">ハイドレックのレンタルについて相談を希望します。
+
+お名前：
+お住まいの地域：
+設置希望場所（階数など）：
+ご質問・ご相談内容：
+
+よろしくお願いいたします。</textarea>
+          <button class="btn" id="copy-button" type="button">メッセージをコピー</button>
+          <p class="copy-status" id="copy-status" aria-live="polite"></p>
+          <p class="small" style="margin-bottom:0">※ この画面から情報が自動送信されることはありません。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html"><span class="brand-name">heal</span><span class="brand-caption">水素サロン heal</span></a>
+      <p>レンタル事業者：株式会社MARCH<br>© 水素サロン heal</p>
+      <a href="#top">ページ上部へ ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    /* =========================================================
+      【公開前の設定】
+      写真をリポジトリに入れたら、空欄に相対パスを記入。
+      例： heroImage: "images/hero.jpg",
+            machineImage: "images/lepton.jpg",
+      公式LINEのURLは正式な友だち追加URLを記入してください。
+      空欄の間は写真・LINEの準備中表示になります。
+    ========================================================= */
+    const SITE_CONFIG = {
+      heroImage: "",
+      machineImage: "",
+      lineUrl: ""
+    };
+
+    function loadPhoto(src, imageId, fallbackId) {
+      if (!src) return;
+      const img = document.getElementById(imageId);
+      const fallback = document.getElementById(fallbackId);
+      img.addEventListener("load", () => {
+        img.hidden = false;
+        fallback.hidden = true;
+        if (imageId === "hero-image") {
+          document.querySelector(".hero-caption").hidden = true;
+        }
+      }, { once: true });
+      img.addEventListener("error", () => {
+        img.hidden = true;
+        fallback.hidden = false;
+      }, { once: true });
+      img.src = src;
+    }
+    loadPhoto(SITE_CONFIG.heroImage, "hero-image", "hero-fallback");
+    loadPhoto(SITE_CONFIG.machineImage, "machine-image", "machine-fallback");
+
+    if (SITE_CONFIG.lineUrl) {
+      try {
+        const url = new URL(SITE_CONFIG.lineUrl);
+        if (url.protocol === "https:") {
+          const link = document.getElementById("line-link");
+          link.href = url.href;
+          link.hidden = false;
+          document.getElementById("line-pending").hidden = true;
+        }
+      } catch (error) {
+        console.warn("公式LINEのURLを確認してください。");
+      }
+    }
+
+    // スマートフォン用のメニュー
+    const menuButton = document.getElementById("menu-button");
+    const navigation = document.getElementById("navigation");
+    function closeMenu() {
+      navigation.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "メニューを開く");
+      menuButton.textContent = "☰";
+    }
+    menuButton.addEventListener("click", () => {
+      const isOpen = navigation.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute("aria-label", isOpen ? "メニューを閉じる" : "メニューを開く");
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+    navigation.querySelectorAll("a").forEach(a => a.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && navigation.classList.contains("open")) {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 760) closeMenu();
+    });
+
+    // お問い合わせ用の文章をコピー（送信機能ではありません）
+    document.getElementById("copy-button").addEventListener("click", async () => {
+      const field = document.getElementById("message-template");
+      const status = document.getElementById("copy-status");
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(field.value);
+        } else {
+          field.focus();
+          field.select();
+          if (!document.execCommand("copy")) throw new Error("copy failed");
+        }
+        status.textContent = "コピーしました。公式LINEなどに貼り付けてご利用ください。";
+      } catch (err) {
+        field.focus();
+        field.select();
+        status.textContent = "文章を選択しました。長押しまたは Ctrl+C でコピーしてください。";
+      }
+    });
+  </script>
+</body>
+</html>
